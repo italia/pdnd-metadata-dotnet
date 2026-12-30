@@ -76,6 +76,7 @@ public sealed class UnpairedSurrogateTests
     [Theory]
     [InlineData("""{"iss":"interop","sub":"\ud800\q"}""")]
     [InlineData("""{"iss":"interop","sub":"\ud800\u12"}""")]
+    [InlineData("{\"iss\":\"interop\",\"sub\":\"\\ud800\\u12\0\0\"}")]
     [InlineData("{\"iss\":\"interop\",\"sub\":\"\\ud800\n\"}")]
     [InlineData("""{"iss":"interop","sub":"\ud800""")]
     public void AMalformedToken_IsStillRejected(string payload)

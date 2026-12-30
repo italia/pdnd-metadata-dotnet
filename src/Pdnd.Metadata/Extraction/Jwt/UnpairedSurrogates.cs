@@ -98,13 +98,18 @@ internal static class UnpairedSurrogates
     private static bool TryReadHex(string json, int index, out char unit)
     {
         unit = '\0';
-        if (json.Length - index < 4 ||
-            !ushort.TryParse(json.AsSpan(index, 4), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var value))
-        {
+        if (json.Length - index < 4)
             return false;
+
+        // Checked one by one because the .NET number parsers ignore trailing NUL characters.
+        var digits = json.AsSpan(index, 4);
+        foreach (var digit in digits)
+        {
+            if (!char.IsAsciiHexDigit(digit))
+                return false;
         }
 
-        unit = (char)value;
+        unit = (char)ushort.Parse(digits, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture);
         return true;
     }
 }
